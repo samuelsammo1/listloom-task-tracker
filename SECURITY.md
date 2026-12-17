@@ -1,8 +1,8 @@
-# TaskFlow security checklist
+# ListLoom security checklist
 
 ## Authentication and sessions
 
-- [x] Email/password accounts are managed by Lovable Cloud Auth; TaskFlow never stores passwords.
+- [x] Email/password accounts are managed by Lovable Cloud Auth; ListLoom never stores passwords.
 - [x] Persistent sessions use the generated Supabase client with automatic token refresh.
 - [x] The initial account state is validated with `getUser()` before protected content renders.
 - [x] `/app` is nested under an authenticated layout that waits for session restoration and redirects signed-out visitors to `/login`.
@@ -26,7 +26,7 @@
 - [x] PostgreSQL enforces trimmed length limits and task-to-list foreign keys with cascading deletion.
 - [x] Authentication and data writes use the platform's HTTPS APIs; built-in server-function CSRF protection remains enabled.
 - [x] Lists and tasks are never stored in browser storage. Browser storage is used only by the managed auth client for its session.
-- [x] Only public backend configuration is present in `.env`; no secret keys or passwords are committed.
+- [x] Local environment files are excluded from Git; `.env.example` contains placeholders only, not credentials or project secrets.
 
 ## Ongoing review
 
