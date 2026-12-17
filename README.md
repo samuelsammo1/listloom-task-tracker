@@ -1,6 +1,6 @@
-# TaskFlow
+# ListLoom – Task Tracker
 
-TaskFlow is a private, cloud-synced list and task manager. Each account gets a personal starter list, can create and manage additional lists, and can add, edit, complete, reopen, filter, and delete tasks from a responsive workspace.
+ListLoom is a private, cloud-synced list and task manager. Each account gets a personal starter list, can create and manage additional lists, and can add, edit, complete, reopen, filter, and delete tasks from a responsive workspace.
 
 ## Product summary
 
@@ -25,13 +25,24 @@ TaskFlow is a private, cloud-synced list and task manager. Each account gets a p
 Prerequisites: Git and Bun (Node.js 20+ also works with the equivalent npm commands).
 
 ```sh
-git clone <your-repository-url>
-cd <repository-name>
+git clone https://github.com/samuelsammo1/listloom-task-tracker.git
+cd listloom-task-tracker
 bun install
+```
+
+Copy the example environment file and fill in the public Lovable Cloud values from your project's configuration:
+
+```sh
+cp .env.example .env
+```
+
+Then start the development server:
+
+```sh
 bun dev
 ```
 
-Open the local URL printed by Vite. The committed `.env` contains public Lovable Cloud connection settings so the generated browser client can reach the backend. Do not replace them with secret keys.
+Open the local URL printed by Vite. If you use Windows PowerShell, copy the file with `Copy-Item .env.example .env`.
 
 Useful checks:
 
@@ -46,12 +57,13 @@ bun run build
 
 | Name | Purpose | Exposure |
 | --- | --- | --- |
+| `SUPABASE_PROJECT_ID` / `VITE_SUPABASE_PROJECT_ID` | Lovable Cloud project identifier | Configuration |
 | `VITE_SUPABASE_URL` | Public Lovable Cloud API URL used by the browser | Public |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Publishable key used by the browser | Public; safe only with RLS |
 | `SUPABASE_URL` | Runtime URL used by authenticated server functions | Server runtime |
 | `SUPABASE_PUBLISHABLE_KEY` | Publishable key used with the caller's bearer token | Server runtime |
 
-Lovable Cloud manages these values. This app does not use or require a service-role key. Never put passwords, service-role keys, or private API keys in source control or a `VITE_` variable.
+Use `.env.example` as the template. The actual `.env` file is local-only and is excluded from Git. Lovable Cloud manages the deployed environment values. This app does not use or require a service-role key. Never put passwords, service-role keys, or private API keys in source control or a `VITE_` variable.
 
 ## Database and RLS setup
 
@@ -63,7 +75,7 @@ The applied schema history is in `drizzle/migrations/`. Schema changes are manag
 - `tasks`: UUID primary key, list foreign key with `ON DELETE CASCADE`, title, completion state, and created/updated timestamps. Titles must contain 1–200 trimmed characters.
 - `task_list_summaries`: a `security_invoker` view that aggregates total and open task counts while preserving the caller's RLS restrictions.
 
-There is deliberately no `profiles` table: TaskFlow uses the account email supplied by Auth and does not collect additional profile data.
+There is deliberately no `profiles` table: ListLoom uses the account email supplied by Auth and does not collect additional profile data.
 
 ### Access model
 
