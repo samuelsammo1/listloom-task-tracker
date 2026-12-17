@@ -29,6 +29,10 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
+## Architecture
+
+TaskFlow uses browser Supabase Auth plus authenticated TanStack server functions for all application data, so ownership is enforced by RLS and client user IDs are never accepted.
+
 ## Linting
 
 The `lint` script runs Oxlint with the rules in `oxlint.config.ts`.

@@ -1,23 +1,23 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Navigate } from "@tanstack/react-router";
+import { useAuth } from "@/hooks/use-auth";
+import { LoadingScreen } from "@/components/taskflow/loading-screen";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "TaskFlow · A calmer way to get things done" },
+      { name: "description", content: "TaskFlow keeps your private lists and tasks organized and in sync on every device." },
+      { property: "og:title", content: "TaskFlow · A calmer way to get things done" },
+      { property: "og:description", content: "TaskFlow keeps your private lists and tasks organized and in sync on every device." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  const { user, isLoading } = useAuth();
+  if (isLoading) return <LoadingScreen label="Opening TaskFlow" />;
+  return <Navigate to={user ? "/app" : "/login"} replace />;
 }
